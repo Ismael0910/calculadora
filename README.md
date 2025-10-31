@@ -77,6 +77,53 @@ calculadora/
 - **Frontend**: HTML5, CSS3, JavaScript
 - **Estilo**: CSS Grid y Flexbox
 
+## Despliegue en la Web
+
+Puedes desplegar esta aplicación en varias plataformas gratuitas:
+
+### 1. **Render** (Recomendado - Gratis)
+1. Crea una cuenta en [render.com](https://render.com)
+2. Conecta tu repositorio de GitHub
+3. Crea un nuevo "Web Service"
+4. Configura:
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `gunicorn app:app`
+5. Agrega `gunicorn` a requirements.txt
+6. Click "Deploy"
+
+### 2. **Railway** (Gratis con créditos)
+1. Crea una cuenta en [railway.app](https://railway.app)
+2. Conecta tu repositorio de GitHub
+3. Railway detectará automáticamente Flask
+4. Haz click en "Deploy"
+
+### 3. **PythonAnywhere** (Gratis)
+1. Crea una cuenta en [pythonanywhere.com](https://www.pythonanywhere.com)
+2. Sube tus archivos
+3. Configura una aplicación web Flask
+4. Especifica el archivo `app.py`
+
+### 4. **Heroku** (Requiere tarjeta de crédito)
+1. Crea cuenta en [heroku.com](https://heroku.com)
+2. Instala Heroku CLI
+3. Crea `Procfile` con: `web: gunicorn app:app`
+4. Ejecuta:
+   ```bash
+   heroku create
+   git push heroku main
+   ```
+
+### Preparar para despliegue con Gunicorn:
+```bash
+echo "gunicorn==21.2.0" >> requirements.txt
+```
+
+Luego modifica `app.py` (última línea):
+```python
+if __name__ == '__main__':
+    app.run(debug=False, host='0.0.0.0', port=5000)
+```
+
 ## Licencia
 
 Este proyecto es de código abierto y está disponible bajo la licencia MIT.
