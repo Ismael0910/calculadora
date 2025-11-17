@@ -7,6 +7,11 @@ def index():
     """Ruta principal que muestra la calculadora"""
     return render_template('index.html')
 
+@app.route('/pacman')
+def pacman():
+    """Ruta para el juego de Pacman"""
+    return render_template('pacman.html')
+
 @app.route('/calculate', methods=['POST'])
 def calculate():
     """Endpoint para realizar cálculos"""
